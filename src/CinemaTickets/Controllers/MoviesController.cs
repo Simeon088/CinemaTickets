@@ -12,11 +12,7 @@ public class MoviesController(IMoviesService service, ICinemasService cinemas, I
         => View(await service.GetAllAsync(cancellationToken));
 
     public async Task<IActionResult> Filter(string? searchString, CancellationToken cancellationToken = default)
-    {
-        var movies = await service.GetAllAsync(cancellationToken);
-        return View("Index", string.IsNullOrWhiteSpace(searchString) ? movies :
-            movies.Where(m => m.Name.Contains(searchString) || m.Description.Contains(searchString)).ToList());
-    }
+        => View("Index", await service.FilterAsync(searchString, cancellationToken));
 
     public async Task<IActionResult> Details(int id, CancellationToken cancellationToken = default)
     {

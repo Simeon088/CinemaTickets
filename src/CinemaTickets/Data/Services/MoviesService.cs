@@ -10,6 +10,17 @@ public class MoviesService(ApplicationDbContext db) : IMoviesService
     public async Task<IReadOnlyList<Movie>> GetAllAsync(CancellationToken cancellationToken = default)
         => await _db.Movies.Include(m => m.Cinema).Include(m => m.Producer).Include(m => m.Actors_Movies!).ThenInclude(am => am.Actor).AsNoTracking().ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<Movie>> FilterAsync(string? searchString, CancellationToken cancellationToken = default)
+    {
+        IQueryable<Movie> query = _db.Movies.AsNoTracking().Include(m => m.Cinema);
+        if (!string.IsNullOrWhiteSpace(searchString))
+        {
+            var term = searchString.Trim();
+            query = query.Where(m => m.Name.Contains(term) || m.Description.Contains(term));
+        }
+        return await query.ToListAsync(cancellationToken);
+    }
+
     public Task<Movie?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
         => _db.Movies.Include(m => m.Cinema).Include(m => m.Producer).Include(m => m.Actors_Movies!).ThenInclude(am => am.Actor).AsNoTracking().FirstOrDefaultAsync(e => e.Id == id, cancellationToken);
 
