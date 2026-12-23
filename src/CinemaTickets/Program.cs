@@ -37,7 +37,13 @@ app.MapControllerRoute(
 
 if (!app.Environment.IsEnvironment("Testing"))
 {
-    ApplicationDbInitializer.Seed(app);
+    await using var scope = app.Services.CreateAsyncScope();
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    await db.Database.MigrateAsync();
+    if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("SeedDemoData"))
+    {
+        await ApplicationDbInitializer.SeedAsync(db);
+    }
 }
 
 app.Run();
