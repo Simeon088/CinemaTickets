@@ -1,6 +1,7 @@
 using cinemaTickets.Controllers;
 using cinemaTickets.Data.Services;
 using cinemaTickets.Models;
+using cinemaTickets.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Xunit;
@@ -22,7 +23,7 @@ public class ControllerTests
     {
         var service = new Mock<IActorsService>();
         var controller = new ActorsController(service.Object);
-        var actor = new Actor();
+        var actor = new ActorFormModel();
         controller.ModelState.AddModelError("FullName", "Required");
         var result = Assert.IsType<ViewResult>(await controller.Create(actor));
         Assert.Same(actor, result.Model);

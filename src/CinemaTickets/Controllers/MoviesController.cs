@@ -1,54 +1,92 @@
-using cinemaTickets.Data;
 using cinemaTickets.Data.Services;
 using cinemaTickets.Models;
-using Microsoft.AspNetCore.Authorization;
+using cinemaTickets.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
 
-namespace cinemaTickets.Controllers
+namespace cinemaTickets.Controllers;
+
+public class MoviesController(IMoviesService service, ICinemasService cinemas, IProducersService producers, IActorsService actors) : Controller
 {
-    public class MoviesController : Controller
+    public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
+        => View(await service.GetAllAsync(cancellationToken));
+
+    public async Task<IActionResult> Filter(string? searchString, CancellationToken cancellationToken = default)
     {
-        private readonly IMoviesService _service;
-        public MoviesController(IMoviesService db)
-        {
-            _service = db;
-        }
-        public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
-        {
-            var allMovies = await _service.GetAllAsync(cancellationToken);
-            return View(allMovies);
-        }
-  
+        var movies = await service.GetAllAsync(cancellationToken);
+        return View("Index", string.IsNullOrWhiteSpace(searchString) ? movies :
+            movies.Where(m => m.Name.Contains(searchString) || m.Description.Contains(searchString)).ToList());
+    }
 
-        public async Task<IActionResult> Filter(string? searchString, CancellationToken cancellationToken = default)
-        {
-            var allMovies = await _service.GetAllAsync(cancellationToken);
+    public async Task<IActionResult> Details(int id, CancellationToken cancellationToken = default)
+    {
+        var movie = await service.GetByIdAsync(id, cancellationToken);
+        return movie is null ? NotFound() : View(movie);
+    }
 
-            if (!string.IsNullOrEmpty(searchString))
-            {
-                //var filteredResult = allMovies.Where(n => n.Name.ToLower().Contains(searchString.ToLower()) || n.Description.ToLower().Contains(searchString.ToLower())).ToList();
+    public async Task<IActionResult> Create(CancellationToken cancellationToken = default)
+    {
+        await LoadOptionsAsync(cancellationToken);
+        return View(new MovieFormModel());
+    }
 
-                var filteredResultNew = allMovies.Where(n => string.Equals(n.Name, searchString, StringComparison.CurrentCultureIgnoreCase) || string.Equals(n.Description, searchString, StringComparison.CurrentCultureIgnoreCase)).ToList();
+    [HttpPost]
+    public async Task<IActionResult> Create(MovieFormModel model, CancellationToken cancellationToken = default)
+    {
+        await LoadOptionsAsync(cancellationToken, model);
+        if (!ModelState.IsValid) return View(model);
+        model.Id = 0;
+        await service.AddAsync(model.ToEntity(), cancellationToken);
+        return RedirectToAction(nameof(Index));
+    }
 
-                return View("Index", filteredResultNew);
-            }
+    public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken = default)
+    {
+        var movie = await service.GetByIdAsync(id, cancellationToken);
+        if (movie is null) return NotFound();
+        await LoadOptionsAsync(cancellationToken);
+        return View(MovieFormModel.FromEntity(movie));
+    }
 
-            return View("Index", allMovies);
-        }
+    [HttpPost]
+    public async Task<IActionResult> Edit(int id, MovieFormModel model, CancellationToken cancellationToken = default)
+    {
+        if (id != model.Id) return BadRequest();
+        if (await service.GetByIdAsync(id, cancellationToken) is null) return NotFound();
+        await LoadOptionsAsync(cancellationToken, model);
+        if (!ModelState.IsValid) return View(model);
+        await service.UpdateAsync(model.ToEntity(), cancellationToken);
+        return RedirectToAction(nameof(Index));
+    }
 
-        //GET: Movies/Details/1
-        [AllowAnonymous]
-        public async Task<IActionResult> Details(int id, CancellationToken cancellationToken = default)
-        {
-            var movieDetail = await _service.GetByIdAsync(id, cancellationToken);
-            return movieDetail is null ? NotFound() : View(movieDetail);
-        }
+    public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
+    {
+        var movie = await service.GetByIdAsync(id, cancellationToken);
+        return movie is null ? NotFound() : View(movie);
+    }
 
-        //GET: Movies/Create
-       
+    [HttpPost, ActionName("Delete")]
+    public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken cancellationToken = default)
+    {
+        if (await service.GetByIdAsync(id, cancellationToken) is null) return NotFound();
+        await service.DeleteAsync(id, cancellationToken);
+        return RedirectToAction(nameof(Index));
+    }
 
-        
+    private async Task LoadOptionsAsync(CancellationToken cancellationToken, MovieFormModel? model = null)
+    {
+        var allCinemas = await cinemas.GetAllAsync(cancellationToken);
+        var allProducers = await producers.GetAllAsync(cancellationToken);
+        var allActors = await actors.GetAllAsync(cancellationToken);
+        ViewBag.Cinemas = new SelectList(allCinemas, nameof(Cinema.Id), nameof(Cinema.Name));
+        ViewBag.Producers = new SelectList(allProducers, nameof(Producer.Id), nameof(Producer.FullName));
+        ViewBag.Actors = new MultiSelectList(allActors, nameof(Actor.Id), nameof(Actor.FullName));
+        if (model is null) return;
+        if (!allCinemas.Any(c => c.Id == model.CinemaId))
+            ModelState.AddModelError(nameof(model.CinemaId), "Select an existing cinema.");
+        if (!allProducers.Any(p => p.Id == model.ProducerId))
+            ModelState.AddModelError(nameof(model.ProducerId), "Select an existing producer.");
+        if (model.ActorIds.Any(id => !allActors.Any(a => a.Id == id)))
+            ModelState.AddModelError(nameof(model.ActorIds), "Select existing actors.");
     }
 }

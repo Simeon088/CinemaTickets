@@ -26,6 +26,7 @@ namespace cinemaTickets.Data
             modelBuilder.Entity<Actor_Movie>().HasOne(m => m.Actor).WithMany(am => am.Actors_Movies).HasForeignKey(m => m.ActorId);
 
 
+            modelBuilder.Entity<Movie>().Property(m => m.Price).HasPrecision(10, 2);
             base.OnModelCreating(modelBuilder);
         }
 

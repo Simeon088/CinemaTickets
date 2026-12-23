@@ -21,7 +21,15 @@ public class MoviesService(ApplicationDbContext db) : IMoviesService
 
     public async Task UpdateAsync(Movie entity, CancellationToken cancellationToken = default)
     {
-        _db.Movies.Update(entity);
+        var current = await _db.Movies.Include(m => m.Actors_Movies).SingleAsync(m => m.Id == entity.Id, cancellationToken);
+        _db.Entry(current).CurrentValues.SetValues(entity);
+        var selected = entity.Actors_Movies.Select(a => a.ActorId).ToHashSet();
+        _db.Actors_Movies.RemoveRange(current.Actors_Movies.Where(a => !selected.Contains(a.ActorId)));
+        var existing = current.Actors_Movies.Select(a => a.ActorId).ToHashSet();
+        foreach (var actorId in selected.Except(existing))
+        {
+            current.Actors_Movies.Add(new Actor_Movie { ActorId = actorId, MovieId = entity.Id });
+        }
         await _db.SaveChangesAsync(cancellationToken);
     }
 

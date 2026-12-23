@@ -1,5 +1,5 @@
 using cinemaTickets.Data.Services;
-using cinemaTickets.Models;
+using cinemaTickets.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace cinemaTickets.Controllers;
@@ -9,13 +9,14 @@ public class ActorsController(IActorsService service) : Controller
     public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
         => View(await service.GetAllAsync(cancellationToken));
 
-    public IActionResult Create() => View();
+    public IActionResult Create() => View(new ActorFormModel());
 
     [HttpPost]
-    public async Task<IActionResult> Create([Bind("FullName,ProfilePictureURL,Bio")] Actor entity, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> Create(ActorFormModel model, CancellationToken cancellationToken = default)
     {
-        if (!ModelState.IsValid) return View(entity);
-        await service.AddAsync(entity, cancellationToken);
+        if (!ModelState.IsValid) return View(model);
+        model.Id = 0;
+        await service.AddAsync(model.ToEntity(), cancellationToken);
         return RedirectToAction(nameof(Index));
     }
 
@@ -28,16 +29,16 @@ public class ActorsController(IActorsService service) : Controller
     public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken = default)
     {
         var entity = await service.GetByIdAsync(id, cancellationToken);
-        return entity is null ? NotFound() : View(entity);
+        return entity is null ? NotFound() : View(ActorFormModel.FromEntity(entity));
     }
 
     [HttpPost]
-    public async Task<IActionResult> Edit(int id, [Bind("Id,FullName,ProfilePictureURL,Bio")] Actor entity, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> Edit(int id, ActorFormModel model, CancellationToken cancellationToken = default)
     {
-        if (id != entity.Id) return BadRequest();
-        if (!ModelState.IsValid) return View(entity);
+        if (id != model.Id) return BadRequest();
+        if (!ModelState.IsValid) return View(model);
         if (await service.GetByIdAsync(id, cancellationToken) is null) return NotFound();
-        await service.UpdateAsync(entity, cancellationToken);
+        await service.UpdateAsync(model.ToEntity(), cancellationToken);
         return RedirectToAction(nameof(Index));
     }
 
