@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace cinemaTickets.Data.Services;
 
-public class MoviesService(ApplicationDbContext db) : IMoviesService
+public class MoviesService(ApplicationDbContext db, ILogger<MoviesService> logger) : IMoviesService
 {
     private readonly ApplicationDbContext _db = db;
 
@@ -27,7 +27,7 @@ public class MoviesService(ApplicationDbContext db) : IMoviesService
     public async Task AddAsync(Movie entity, CancellationToken cancellationToken = default)
     {
         _db.Movies.Add(entity);
-        await _db.SaveChangesAsync(cancellationToken);
+        await SaveAsync(cancellationToken);
     }
 
     public async Task UpdateAsync(Movie entity, CancellationToken cancellationToken = default)
@@ -41,14 +41,31 @@ public class MoviesService(ApplicationDbContext db) : IMoviesService
         {
             current.Actors_Movies.Add(new Actor_Movie { ActorId = actorId, MovieId = entity.Id });
         }
-        await _db.SaveChangesAsync(cancellationToken);
+        await SaveAsync(cancellationToken);
     }
 
     public async Task DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
         var entity = await _db.Movies.FindAsync([id], cancellationToken);
-        if (entity is null) return;
+        if (entity is null)
+        {
+            logger.LogWarning("Delete requested for missing movie {Id}", id);
+            return;
+        }
         _db.Movies.Remove(entity);
-        await _db.SaveChangesAsync(cancellationToken);
+        await SaveAsync(cancellationToken);
+    }
+
+    private async Task SaveAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            await _db.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException exception)
+        {
+            logger.LogError(exception, "Movie database operation failed");
+            throw;
+        }
     }
 }
