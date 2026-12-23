@@ -2,7 +2,7 @@
 SDK 10.0.401, .NET runtime 10.0.12, Linux. EF Core и MVC Testing 10.0.12. Пакетът Pkcs е фиксиран на 10.0.13 след откритите NuGet advisories (GHSA-2fmv-rv2c-59x7 и GHSA-846f-f764-76mx).
 
 ## Преди поправките
-Отделен worktree на `722eeec` (stage2/tests):
+Отделен worktree на `51062fb` (stage2/tests):
 ```text
 Failed!  - Failed: 3, Passed: 1, Skipped: 0, Total: 4
 ```
