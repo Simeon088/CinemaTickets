@@ -1,4 +1,4 @@
-﻿using cinemaTickets.Models;
+using cinemaTickets.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,6 +14,8 @@ namespace cinemaTickets.Data
         public DbSet<Producer> Producers { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<Actor>().HasBaseType((Type?)null);
+            modelBuilder.Entity<Producer>().HasBaseType((Type?)null);
             modelBuilder.Entity<Actor_Movie>().HasKey(am => new
             {
                 am.ActorId,
