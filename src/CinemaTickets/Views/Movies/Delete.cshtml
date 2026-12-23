@@ -1,0 +1,6 @@
+@model Movie
+<h1>Delete @Model.Name?</h1>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Confirm</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
