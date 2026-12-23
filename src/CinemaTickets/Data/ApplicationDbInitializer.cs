@@ -19,15 +19,21 @@ public static class ApplicationDbInitializer
         const string image = "/images/placeholder.svg";
         var cinemas = Enumerable.Range(1, 5).Select(i => new Cinema
         {
-            Name = $"Cinema {i}", Description = $"Description of cinema {i}", Logo = image
+            Name = $"Cinema {i}",
+            Description = $"Description of cinema {i}",
+            Logo = image
         }).ToList();
         var actors = Enumerable.Range(1, 5).Select(i => new Actor
         {
-            FullName = $"Actor {i}", Bio = $"Biography of actor {i}", ProfilePictureURL = image
+            FullName = $"Actor {i}",
+            Bio = $"Biography of actor {i}",
+            ProfilePictureURL = image
         }).ToList();
         var producers = Enumerable.Range(1, 5).Select(i => new Producer
         {
-            FullName = $"Producer {i}", Bio = $"Biography of producer {i}", ProfilePictureURL = image
+            FullName = $"Producer {i}",
+            Bio = $"Biography of producer {i}",
+            ProfilePictureURL = image
         }).ToList();
         var movies = new List<Movie>()
                     {
@@ -102,7 +108,8 @@ public static class ApplicationDbInitializer
                             Cinema = cinemas[0],
                             Producer = producers[4],
                             MovieCategory = MovieCategory.Drama
-                        };
+                        }
+        };
         var links = new (int Actor, int Movie)[]
         {
             (0, 0), (2, 0), (0, 1), (3, 1), (0, 2), (1, 2), (4, 2), (1, 3), (2, 3), (3, 3), (1, 4), (2, 4), (3, 4), (4, 4), (2, 5), (3, 5), (4, 5)

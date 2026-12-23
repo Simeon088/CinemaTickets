@@ -47,17 +47,31 @@ public class MovieFormModel : IValidatableObject
 
     public Movie ToEntity() => new()
     {
-        Id = Id, Name = Name, Description = Description, Price = Price, ImageURL = ImageURL,
-        StartDate = StartDate, EndDate = EndDate, MovieCategory = MovieCategory,
-        CinemaId = CinemaId, ProducerId = ProducerId,
+        Id = Id,
+        Name = Name,
+        Description = Description,
+        Price = Price,
+        ImageURL = ImageURL,
+        StartDate = StartDate,
+        EndDate = EndDate,
+        MovieCategory = MovieCategory,
+        CinemaId = CinemaId,
+        ProducerId = ProducerId,
         Actors_Movies = ActorIds.Distinct().Select(id => new Actor_Movie { ActorId = id, MovieId = Id }).ToList()
     };
 
     public static MovieFormModel FromEntity(Movie movie) => new()
     {
-        Id = movie.Id, Name = movie.Name, Description = movie.Description, Price = movie.Price,
-        ImageURL = movie.ImageURL, StartDate = movie.StartDate, EndDate = movie.EndDate,
-        MovieCategory = movie.MovieCategory, CinemaId = movie.CinemaId, ProducerId = movie.ProducerId,
+        Id = movie.Id,
+        Name = movie.Name,
+        Description = movie.Description,
+        Price = movie.Price,
+        ImageURL = movie.ImageURL,
+        StartDate = movie.StartDate,
+        EndDate = movie.EndDate,
+        MovieCategory = movie.MovieCategory,
+        CinemaId = movie.CinemaId,
+        ProducerId = movie.ProducerId,
         ActorIds = movie.Actors_Movies.Select(a => a.ActorId).ToList()
     };
 }
