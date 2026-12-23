@@ -14,7 +14,8 @@ public class MovieFormModel : IValidatableObject
     [Required]
     public string Description { get; set; } = string.Empty;
 
-    [Required, Range(typeof(decimal), "0.01", "99999999.99")]
+    [Required, Range(typeof(decimal), "0.01", "99999999.99",
+    ParseLimitsInInvariantCulture = true)]
     public decimal Price { get; set; }
 
     [Required, Display(Name = "Image URL")]
