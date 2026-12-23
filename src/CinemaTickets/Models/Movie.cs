@@ -1,6 +1,6 @@
-using cinemaTickets.Data.Enums;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using cinemaTickets.Data.Enums;
 
 namespace cinemaTickets.Models
 {

@@ -1,6 +1,6 @@
-using Microsoft.AspNetCore.Mvc;
 using cinemaTickets.Data;
 using cinemaTickets.Data.Services;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
