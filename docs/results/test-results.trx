@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="f8a80de2-9ee0-4d62-ab2e-b89c8457f9d0" name="@010add966ff2 2026-12-23 12:15:18" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-23T12:15:18.3915811+02:00" queuing="2026-12-23T12:15:18.3915811+02:00" start="2026-12-23T12:15:13.8658208+02:00" finish="2026-12-23T12:15:19.7783257+02:00" />
+  <TestSettings name="default" id="82c0d0b4-b4c0-4960-b7c8-7c68c68641f4">
+    <Deployment runDeploymentRoot="_010add966ff2_2026-12-23_12_15_18" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="4906b3ea-edbf-4930-9a34-54e8753b61ae" testId="4dbe52c8-c196-6a92-537c-721fd297bdb0" testName="CinemaTickets.Tests.ProducerRegressionTests.DeleteProducerLeavesActorWithSameId" computerName="010add966ff2" duration="00:00:01.7515117" startTime="2026-12-23T12:15:17.1959277+02:00" endTime="2026-12-23T12:15:18.9208841+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4906b3ea-edbf-4930-9a34-54e8753b61ae" />
+    <UnitTestResult executionId="9129101c-1138-432a-81ff-d121dfa2b491" testId="39ce7b9a-fbeb-bc49-86b6-aae2e952d134" testName="CinemaTickets.Tests.ControllerTests.DetailsMissingReturnsNotFound" computerName="010add966ff2" duration="00:00:00.1904967" startTime="2026-12-23T12:15:17.1962989+02:00" endTime="2026-12-23T12:15:17.3570277+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9129101c-1138-432a-81ff-d121dfa2b491" />
+    <UnitTestResult executionId="bf48ca15-7bad-44d2-a83f-1dc1ae20654e" testId="941e70ae-0be2-06ad-6f7f-06b30525794d" testName="CinemaTickets.Tests.MoviesServiceTests.MovieFormRejectsBadDatesAndPrice" computerName="010add966ff2" duration="00:00:00.0466262" startTime="2026-12-23T12:15:17.1920611+02:00" endTime="2026-12-23T12:15:17.2291956+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bf48ca15-7bad-44d2-a83f-1dc1ae20654e" />
+    <UnitTestResult executionId="fd6a2e22-27ef-4486-94df-8e23c3be06b0" testId="58d53c85-9b51-07e1-d9d7-21cb688d3e69" testName="CinemaTickets.Tests.MoviesServiceTests.SeedIsIdempotentAndFilterFindsPartialMatches" computerName="010add966ff2" duration="00:00:01.9659825" startTime="2026-12-23T12:15:17.3214162+02:00" endTime="2026-12-23T12:15:19.1843022+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fd6a2e22-27ef-4486-94df-8e23c3be06b0" />
+    <UnitTestResult executionId="06c8bb30-8d05-4e13-b2af-674cf8fe0794" testId="f40ee2d7-b12f-ca57-46cf-40c3400011ee" testName="CinemaTickets.Tests.MoviesIntegrationTests.MoviesReturnsOk" computerName="010add966ff2" duration="00:00:02.3011174" startTime="2026-12-23T12:15:17.1962141+02:00" endTime="2026-12-23T12:15:19.4825762+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="06c8bb30-8d05-4e13-b2af-674cf8fe0794" />
+    <UnitTestResult executionId="a667b06c-e811-4dde-a173-8f76e7f1a491" testId="dc8d957e-a5e3-4428-f246-a01df27619bb" testName="CinemaTickets.Tests.MoviesServiceTests.SqlServerModelMatchesMigrationSnapshot" computerName="010add966ff2" duration="00:00:00.2367535" startTime="2026-12-23T12:15:19.1867152+02:00" endTime="2026-12-23T12:15:19.4210579+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a667b06c-e811-4dde-a173-8f76e7f1a491" />
+    <UnitTestResult executionId="6560bfe3-7dfc-4f61-8929-5134ccd346fa" testId="fb897a7a-d108-ee3a-fc34-d5ad5ce2bbce" testName="CinemaTickets.Tests.ControllerTests.InvalidCreateReturnsSameModel" computerName="010add966ff2" duration="00:00:00.0593868" startTime="2026-12-23T12:15:17.3605676+02:00" endTime="2026-12-23T12:15:17.4165602+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6560bfe3-7dfc-4f61-8929-5134ccd346fa" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="CinemaTickets.Tests.MoviesServiceTests.SeedIsIdempotentAndFilterFindsPartialMatches" storage="/workspace/scratch/55a9f591df5b/refaktorirane/tests/cinematickets.tests/bin/release/net10.0/cinematickets.tests.dll" id="58d53c85-9b51-07e1-d9d7-21cb688d3e69">
+      <Execution id="fd6a2e22-27ef-4486-94df-8e23c3be06b0" />
+      <TestMethod codeBase="/workspace/scratch/55a9f591df5b/Refaktorirane/tests/CinemaTickets.Tests/bin/Release/net10.0/CinemaTickets.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CinemaTickets.Tests.MoviesServiceTests" name="SeedIsIdempotentAndFilterFindsPartialMatches" />
+    </UnitTest>
+    <UnitTest name="CinemaTickets.Tests.MoviesServiceTests.MovieFormRejectsBadDatesAndPrice" storage="/workspace/scratch/55a9f591df5b/refaktorirane/tests/cinematickets.tests/bin/release/net10.0/cinematickets.tests.dll" id="941e70ae-0be2-06ad-6f7f-06b30525794d">
+      <Execution id="bf48ca15-7bad-44d2-a83f-1dc1ae20654e" />
+      <TestMethod codeBase="/workspace/scratch/55a9f591df5b/Refaktorirane/tests/CinemaTickets.Tests/bin/Release/net10.0/CinemaTickets.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CinemaTickets.Tests.MoviesServiceTests" name="MovieFormRejectsBadDatesAndPrice" />
+    </UnitTest>
+    <UnitTest name="CinemaTickets.Tests.ControllerTests.InvalidCreateReturnsSameModel" storage="/workspace/scratch/55a9f591df5b/refaktorirane/tests/cinematickets.tests/bin/release/net10.0/cinematickets.tests.dll" id="fb897a7a-d108-ee3a-fc34-d5ad5ce2bbce">
+      <Execution id="6560bfe3-7dfc-4f61-8929-5134ccd346fa" />
+      <TestMethod codeBase="/workspace/scratch/55a9f591df5b/Refaktorirane/tests/CinemaTickets.Tests/bin/Release/net10.0/CinemaTickets.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CinemaTickets.Tests.ControllerTests" name="InvalidCreateReturnsSameModel" />
+    </UnitTest>
+    <UnitTest name="CinemaTickets.Tests.ProducerRegressionTests.DeleteProducerLeavesActorWithSameId" storage="/workspace/scratch/55a9f591df5b/refaktorirane/tests/cinematickets.tests/bin/release/net10.0/cinematickets.tests.dll" id="4dbe52c8-c196-6a92-537c-721fd297bdb0">
+      <Execution id="4906b3ea-edbf-4930-9a34-54e8753b61ae" />
+      <TestMethod codeBase="/workspace/scratch/55a9f591df5b/Refaktorirane/tests/CinemaTickets.Tests/bin/Release/net10.0/CinemaTickets.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CinemaTickets.Tests.ProducerRegressionTests" name="DeleteProducerLeavesActorWithSameId" />
+    </UnitTest>
+    <UnitTest name="CinemaTickets.Tests.MoviesIntegrationTests.MoviesReturnsOk" storage="/workspace/scratch/55a9f591df5b/refaktorirane/tests/cinematickets.tests/bin/release/net10.0/cinematickets.tests.dll" id="f40ee2d7-b12f-ca57-46cf-40c3400011ee">
+      <Execution id="06c8bb30-8d05-4e13-b2af-674cf8fe0794" />
+      <TestMethod codeBase="/workspace/scratch/55a9f591df5b/Refaktorirane/tests/CinemaTickets.Tests/bin/Release/net10.0/CinemaTickets.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CinemaTickets.Tests.MoviesIntegrationTests" name="MoviesReturnsOk" />
+    </UnitTest>
+    <UnitTest name="CinemaTickets.Tests.ControllerTests.DetailsMissingReturnsNotFound" storage="/workspace/scratch/55a9f591df5b/refaktorirane/tests/cinematickets.tests/bin/release/net10.0/cinematickets.tests.dll" id="39ce7b9a-fbeb-bc49-86b6-aae2e952d134">
+      <Execution id="9129101c-1138-432a-81ff-d121dfa2b491" />
+      <TestMethod codeBase="/workspace/scratch/55a9f591df5b/Refaktorirane/tests/CinemaTickets.Tests/bin/Release/net10.0/CinemaTickets.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CinemaTickets.Tests.ControllerTests" name="DetailsMissingReturnsNotFound" />
+    </UnitTest>
+    <UnitTest name="CinemaTickets.Tests.MoviesServiceTests.SqlServerModelMatchesMigrationSnapshot" storage="/workspace/scratch/55a9f591df5b/refaktorirane/tests/cinematickets.tests/bin/release/net10.0/cinematickets.tests.dll" id="dc8d957e-a5e3-4428-f246-a01df27619bb">
+      <Execution id="a667b06c-e811-4dde-a173-8f76e7f1a491" />
+      <TestMethod codeBase="/workspace/scratch/55a9f591df5b/Refaktorirane/tests/CinemaTickets.Tests/bin/Release/net10.0/CinemaTickets.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="CinemaTickets.Tests.MoviesServiceTests" name="SqlServerModelMatchesMigrationSnapshot" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="4dbe52c8-c196-6a92-537c-721fd297bdb0" executionId="4906b3ea-edbf-4930-9a34-54e8753b61ae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="39ce7b9a-fbeb-bc49-86b6-aae2e952d134" executionId="9129101c-1138-432a-81ff-d121dfa2b491" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="941e70ae-0be2-06ad-6f7f-06b30525794d" executionId="bf48ca15-7bad-44d2-a83f-1dc1ae20654e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="58d53c85-9b51-07e1-d9d7-21cb688d3e69" executionId="fd6a2e22-27ef-4486-94df-8e23c3be06b0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f40ee2d7-b12f-ca57-46cf-40c3400011ee" executionId="06c8bb30-8d05-4e13-b2af-674cf8fe0794" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dc8d957e-a5e3-4428-f246-a01df27619bb" executionId="a667b06c-e811-4dde-a173-8f76e7f1a491" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fb897a7a-d108-ee3a-fc34-d5ad5ce2bbce" executionId="6560bfe3-7dfc-4f61-8929-5134ccd346fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="7" executed="7" passed="7" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.12)
+[xUnit.net 00:00:00.12]   Discovering: CinemaTickets.Tests
+[xUnit.net 00:00:00.18]   Discovered:  CinemaTickets.Tests
+[xUnit.net 00:00:00.22]   Starting:    CinemaTickets.Tests
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Testing
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /workspace/scratch/55a9f591df5b/Refaktorirane/src/CinemaTickets
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (15ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "type" = 'table' AND "rootpage" IS NOT NULL;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Actors" (
+          "Id" INTEGER NOT NULL CONSTRAINT "PK_Actors" PRIMARY KEY AUTOINCREMENT,
+          "ProfilePictureURL" TEXT NOT NULL,
+          "FullName" TEXT NOT NULL,
+          "Bio" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Cinemas" (
+          "Id" INTEGER NOT NULL CONSTRAINT "PK_Cinemas" PRIMARY KEY AUTOINCREMENT,
+          "Logo" TEXT NOT NULL,
+          "Name" TEXT NOT NULL,
+          "Description" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Producers" (
+          "Id" INTEGER NOT NULL CONSTRAINT "PK_Producers" PRIMARY KEY AUTOINCREMENT,
+          "ProfilePictureURL" TEXT NOT NULL,
+          "FullName" TEXT NOT NULL,
+          "Bio" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Movies" (
+          "Id" INTEGER NOT NULL CONSTRAINT "PK_Movies" PRIMARY KEY AUTOINCREMENT,
+          "Name" TEXT NOT NULL,
+          "Description" TEXT NOT NULL,
+          "Price" TEXT NOT NULL,
+          "ImageURL" TEXT NOT NULL,
+          "StartDate" TEXT NOT NULL,
+          "EndDate" TEXT NOT NULL,
+          "MovieCategory" INTEGER NOT NULL,
+          "CinemaId" INTEGER NOT NULL,
+          "ProducerId" INTEGER NOT NULL,
+          CONSTRAINT "FK_Movies_Cinemas_CinemaId" FOREIGN KEY ("CinemaId") REFERENCES "Cinemas" ("Id") ON DELETE CASCADE,
+          CONSTRAINT "FK_Movies_Producers_ProducerId" FOREIGN KEY ("ProducerId") REFERENCES "Producers" ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Actors_Movies" (
+          "MovieId" INTEGER NOT NULL,
+          "ActorId" INTEGER NOT NULL,
+          CONSTRAINT "PK_Actors_Movies" PRIMARY KEY ("ActorId", "MovieId"),
+          CONSTRAINT "FK_Actors_Movies_Actors_ActorId" FOREIGN KEY ("ActorId") REFERENCES "Actors" ("Id") ON DELETE CASCADE,
+          CONSTRAINT "FK_Actors_Movies_Movies_MovieId" FOREIGN KEY ("MovieId") REFERENCES "Movies" ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_Actors_Movies_MovieId" ON "Actors_Movies" ("MovieId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_Movies_CinemaId" ON "Movies" ("CinemaId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_Movies_ProducerId" ON "Movies" ("ProducerId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "m"."Id", "m"."CinemaId", "m"."Description", "m"."EndDate", "m"."ImageURL", "m"."MovieCategory", "m"."Name", "m"."Price", "m"."ProducerId", "m"."StartDate", "c"."Id", "c"."Description", "c"."Logo", "c"."Name", "p"."Id", "p"."Bio", "p"."FullName", "p"."ProfilePictureURL", "s"."ActorId", "s"."MovieId", "s"."Id", "s"."Bio", "s"."FullName", "s"."ProfilePictureURL"
+      FROM "Movies" AS "m"
+      INNER JOIN "Cinemas" AS "c" ON "m"."CinemaId" = "c"."Id"
+      INNER JOIN "Producers" AS "p" ON "m"."ProducerId" = "p"."Id"
+      LEFT JOIN (
+          SELECT "a"."ActorId", "a"."MovieId", "a0"."Id", "a0"."Bio", "a0"."FullName", "a0"."ProfilePictureURL"
+          FROM "Actors_Movies" AS "a"
+          INNER JOIN "Actors" AS "a0" ON "a"."ActorId" = "a0"."Id"
+      ) AS "s" ON "m"."Id" = "s"."MovieId"
+      ORDER BY "m"."Id", "c"."Id", "p"."Id", "s"."ActorId", "s"."MovieId"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "s"."Id", "s"."CinemaId", "s"."Description", "s"."EndDate", "s"."ImageURL", "s"."MovieCategory", "s"."Name", "s"."Price", "s"."ProducerId", "s"."StartDate", "s"."Id0", "s"."Description0", "s"."Logo", "s"."Name0", "s"."Id1", "s"."Bio", "s"."FullName", "s"."ProfilePictureURL", "s0"."ActorId", "s0"."MovieId", "s0"."Id", "s0"."Bio", "s0"."FullName", "s0"."ProfilePictureURL"
+      FROM (
+          SELECT "m"."Id", "m"."CinemaId", "m"."Description", "m"."EndDate", "m"."ImageURL", "m"."MovieCategory", "m"."Name", "m"."Price", "m"."ProducerId", "m"."StartDate", "c"."Id" AS "Id0", "c"."Description" AS "Description0", "c"."Logo", "c"."Name" AS "Name0", "p"."Id" AS "Id1", "p"."Bio", "p"."FullName", "p"."ProfilePictureURL"
+          FROM "Movies" AS "m"
+          INNER JOIN "Cinemas" AS "c" ON "m"."CinemaId" = "c"."Id"
+          INNER JOIN "Producers" AS "p" ON "m"."ProducerId" = "p"."Id"
+          WHERE "m"."Id" = @id
+          LIMIT 1
+      ) AS "s"
+      LEFT JOIN (
+          SELECT "a"."ActorId", "a"."MovieId", "a0"."Id", "a0"."Bio", "a0"."FullName", "a0"."ProfilePictureURL"
+          FROM "Actors_Movies" AS "a"
+          INNER JOIN "Actors" AS "a0" ON "a"."ActorId" = "a0"."Id"
+      ) AS "s0" ON "s"."Id" = "s0"."MovieId"
+      ORDER BY "s"."Id", "s"."Id0", "s"."Id1", "s0"."ActorId", "s0"."MovieId"
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[xUnit.net 00:00:02.61]   Finished:    CinemaTickets.Tests
+Unhandled exception. System.IO.IOException: The system cannot open the device or file specified. : 'cinemaTickets_64dd0f44-7d6e-45d1-8bdc-4a919ebda5cb_Mutex'. One or more system calls failed: stat("/tmp/", ...) == -1; errno == ENOENT;
+   at System.Threading.Mutex.CreateMutexCore(Boolean initiallyOwned, String name, NamedWaitHandleOptionsInternal options, Boolean&amp; createdNew)
+   at Coverlet.Core.Instrumentation.Tracker.cinemaTickets_64dd0f44-7d6e-45d1-8bdc-4a919ebda5cb.UnloadModule(Object, EventArgs)
+</StdOut>
+    </Output>
+    <CollectorDataEntries>
+      <Collector agentName="010add966ff2" uri="datacollector://microsoft/CoverletCodeCoverage/1.0" collectorDisplayName="XPlat code coverage">
+        <UriAttachments>
+          <UriAttachment>
+            <A href="010add966ff2/coverage.cobertura.xml"></A>
+          </UriAttachment>
+        </UriAttachments>
+      </Collector>
+    </CollectorDataEntries>
+  </ResultSummary>
+</TestRun>
