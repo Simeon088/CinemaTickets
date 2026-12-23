@@ -32,6 +32,11 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-ApplicationDbInitializer.Seed(app);
+if (!app.Environment.IsEnvironment("Testing"))
+{
+    ApplicationDbInitializer.Seed(app);
+}
 
 app.Run();
+
+public partial class Program { }
