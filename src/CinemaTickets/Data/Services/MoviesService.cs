@@ -1,47 +1,35 @@
 using cinemaTickets.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace cinemaTickets.Data.Services
+namespace cinemaTickets.Data.Services;
+
+public class MoviesService(ApplicationDbContext db) : IMoviesService
 {
-    public class MoviesService:IMoviesService
+    private readonly ApplicationDbContext _db = db;
+
+    public async Task<IReadOnlyList<Movie>> GetAllAsync(CancellationToken cancellationToken = default)
+        => await _db.Movies.Include(m => m.Cinema).Include(m => m.Producer).Include(m => m.Actors_Movies!).ThenInclude(am => am.Actor).AsNoTracking().ToListAsync(cancellationToken);
+
+    public Task<Movie?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+        => _db.Movies.Include(m => m.Cinema).Include(m => m.Producer).Include(m => m.Actors_Movies!).ThenInclude(am => am.Actor).AsNoTracking().FirstOrDefaultAsync(e => e.Id == id, cancellationToken);
+
+    public async Task AddAsync(Movie entity, CancellationToken cancellationToken = default)
     {
-        private readonly ApplicationDbContext _db;
-        public MoviesService(ApplicationDbContext db)
-        {
-            _db = db;
-        }
-        public async Task<IEnumerable<Movie>> GetAll()
-        {
-            var allMovies = await _db.Movies.Include(x => x.Cinema).ToListAsync();
-            return allMovies;
-        }
-        public void Add(Movie movie)
-        {
-            _db.Movies.Add(movie);
-            _db.SaveChanges();
-        }
+        _db.Movies.Add(entity);
+        await _db.SaveChangesAsync(cancellationToken);
+    }
 
-        public async Task Delete(int Id)
-        {
-            var movie = await _db.Movies.FirstOrDefaultAsync(n => n.Id == Id);
-            if (movie is null) return;
-            _db.Movies.Remove(movie);
-            await _db.SaveChangesAsync();
-        }
+    public async Task UpdateAsync(Movie entity, CancellationToken cancellationToken = default)
+    {
+        _db.Movies.Update(entity);
+        await _db.SaveChangesAsync(cancellationToken);
+    }
 
-
-
-        public async Task<Movie> GetById(int id)
-        {
-            var movie = await _db.Movies.Include(m => m.Cinema).Include(m => m.Producer).Include(m => m.Actors_Movies!).ThenInclude(am => am.Actor).FirstOrDefaultAsync(x => x.Id == id);
-            return movie;
-        }
-
-        public async Task<Movie> Update(int Id, Movie newMovie)
-        {
-            _db.Movies.Update(newMovie);
-            await _db.SaveChangesAsync();
-            return newMovie;
-        }
+    public async Task DeleteAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var entity = await _db.Movies.FindAsync([id], cancellationToken);
+        if (entity is null) return;
+        _db.Movies.Remove(entity);
+        await _db.SaveChangesAsync(cancellationToken);
     }
 }

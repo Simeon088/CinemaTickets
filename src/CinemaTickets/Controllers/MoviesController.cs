@@ -15,16 +15,16 @@ namespace cinemaTickets.Controllers
         {
             _service = db;
         }
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
         {
-            var allMovies = await _service.GetAll();
+            var allMovies = await _service.GetAllAsync(cancellationToken);
             return View(allMovies);
         }
   
 
-        public async Task<IActionResult> Filter(string searchString)
+        public async Task<IActionResult> Filter(string? searchString, CancellationToken cancellationToken = default)
         {
-            var allMovies = await _service.GetAll();
+            var allMovies = await _service.GetAllAsync(cancellationToken);
 
             if (!string.IsNullOrEmpty(searchString))
             {
@@ -40,9 +40,9 @@ namespace cinemaTickets.Controllers
 
         //GET: Movies/Details/1
         [AllowAnonymous]
-        public async Task<IActionResult> Details(int id)
+        public async Task<IActionResult> Details(int id, CancellationToken cancellationToken = default)
         {
-            var movieDetail = await _service.GetById(id);
+            var movieDetail = await _service.GetByIdAsync(id, cancellationToken);
             return movieDetail is null ? NotFound() : View(movieDetail);
         }
 

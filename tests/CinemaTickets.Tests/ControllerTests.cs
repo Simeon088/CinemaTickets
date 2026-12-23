@@ -18,14 +18,14 @@ public class ControllerTests
     }
 
     [Fact]
-    public void InvalidCreateReturnsSameModel()
+    public async Task InvalidCreateReturnsSameModel()
     {
         var service = new Mock<IActorsService>();
         var controller = new ActorsController(service.Object);
         var actor = new Actor();
         controller.ModelState.AddModelError("FullName", "Required");
-        var result = Assert.IsType<ViewResult>(controller.Create(actor));
+        var result = Assert.IsType<ViewResult>(await controller.Create(actor));
         Assert.Same(actor, result.Model);
-        service.Verify(s => s.Add(It.IsAny<Actor>()), Times.Never);
+        service.Verify(s => s.AddAsync(It.IsAny<Actor>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 }

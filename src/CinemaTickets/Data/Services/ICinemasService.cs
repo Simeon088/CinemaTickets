@@ -1,13 +1,12 @@
-﻿using cinemaTickets.Models;
+using cinemaTickets.Models;
 
-namespace cinemaTickets.Data.Services
+namespace cinemaTickets.Data.Services;
+
+public interface ICinemasService
 {
-    public interface ICinemasService
-    {
-        Task<IEnumerable<Cinema>> GetAll();
-        Task<Cinema> GetById(int id);
-        void Add(Cinema cinema);
-        Task<Cinema> Update(int Id, Cinema newCinema);
-        Task Delete(int Id);
-    }
+    Task<IReadOnlyList<Cinema>> GetAllAsync(CancellationToken cancellationToken = default);
+    Task<Cinema?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
+    Task AddAsync(Cinema entity, CancellationToken cancellationToken = default);
+    Task UpdateAsync(Cinema entity, CancellationToken cancellationToken = default);
+    Task DeleteAsync(int id, CancellationToken cancellationToken = default);
 }
