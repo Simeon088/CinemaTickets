@@ -37,5 +37,10 @@ public class MoviesIntegrationTests
         }
         using var response = await client.GetAsync("/Movies");
         Assert.Equal(System.Net.HttpStatusCode.OK, response.StatusCode);
+        using var missing = await client.GetAsync("/Movies/Details/999");
+        Assert.Equal(System.Net.HttpStatusCode.NotFound, missing.StatusCode);
+        using var rejected = await client.PostAsync("/Actors/Create",
+            new FormUrlEncodedContent(new Dictionary<string, string> { ["FullName"] = "Example" }));
+        Assert.Equal(System.Net.HttpStatusCode.BadRequest, rejected.StatusCode);
     }
 }
