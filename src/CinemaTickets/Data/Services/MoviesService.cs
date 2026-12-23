@@ -1,12 +1,12 @@
-﻿using cinemaTickets.Models;
+using cinemaTickets.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace cinemaTickets.Data.Services
 {
-    public class MovieService:IMoviesService
+    public class MoviesService:IMoviesService
     {
         private readonly ApplicationDbContext _db;
-        public MovieService(ApplicationDbContext db)
+        public MoviesService(ApplicationDbContext db)
         {
             _db = db;
         }
@@ -24,6 +24,7 @@ namespace cinemaTickets.Data.Services
         public async Task Delete(int Id)
         {
             var movie = await _db.Movies.FirstOrDefaultAsync(n => n.Id == Id);
+            if (movie is null) return;
             _db.Movies.Remove(movie);
             await _db.SaveChangesAsync();
         }
@@ -32,14 +33,14 @@ namespace cinemaTickets.Data.Services
 
         public async Task<Movie> GetById(int id)
         {
-            var movie = await _db.Movies.FirstOrDefaultAsync(x => x.Id == id);
+            var movie = await _db.Movies.Include(m => m.Cinema).Include(m => m.Producer).Include(m => m.Actors_Movies!).ThenInclude(am => am.Actor).FirstOrDefaultAsync(x => x.Id == id);
             return movie;
         }
 
         public async Task<Movie> Update(int Id, Movie newMovie)
         {
             _db.Movies.Update(newMovie);
-            _db.SaveChangesAsync();
+            await _db.SaveChangesAsync();
             return newMovie;
         }
     }

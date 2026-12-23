@@ -1,4 +1,4 @@
-﻿using cinemaTickets.Data;
+using cinemaTickets.Data;
 using cinemaTickets.Data.Services;
 using cinemaTickets.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -43,7 +43,7 @@ namespace cinemaTickets.Controllers
         public async Task<IActionResult> Details(int id)
         {
             var movieDetail = await _service.GetById(id);
-            return View(movieDetail);
+            return movieDetail is null ? NotFound() : View(movieDetail);
         }
 
         //GET: Movies/Create

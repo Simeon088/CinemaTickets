@@ -1,4 +1,4 @@
-﻿using cinemaTickets.Models;
+using cinemaTickets.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace cinemaTickets.Data.Services
@@ -24,6 +24,7 @@ namespace cinemaTickets.Data.Services
         public async Task Delete(int Id)
         {
             var actor=await _db.Actors.FirstOrDefaultAsync(n => n.Id==Id);
+            if (actor is null) return;
             _db.Actors.Remove(actor);
             await _db.SaveChangesAsync();
         }
@@ -39,7 +40,7 @@ namespace cinemaTickets.Data.Services
         public async Task<Actor> Update(int Id, Actor newActor)
         {
             _db.Actors.Update(newActor);
-            _db.SaveChangesAsync();
+            await _db.SaveChangesAsync();
             return newActor;
         }
     }
