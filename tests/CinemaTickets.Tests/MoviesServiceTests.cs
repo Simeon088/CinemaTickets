@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using cinemaTickets.Data;
 using cinemaTickets.Data.Services;
 using cinemaTickets.Models;
@@ -5,7 +6,6 @@ using cinemaTickets.ViewModels;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
-using System.ComponentModel.DataAnnotations;
 using Xunit;
 
 namespace CinemaTickets.Tests;

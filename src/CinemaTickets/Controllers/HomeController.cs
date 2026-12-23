@@ -1,6 +1,6 @@
+using System.Diagnostics;
 using cinemaTickets.Models;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
 
 namespace cinemaTickets.Controllers
 {
